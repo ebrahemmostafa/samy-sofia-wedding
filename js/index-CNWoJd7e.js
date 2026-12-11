@@ -21865,7 +21865,7 @@ const l8 = {
         "ui.muted": "Unmute",
         "ui.unmuted": "Mute",
         "hero.subtitle": "We are getting married",
-        "hero.location": "Château de la Couronne, Nouvelle-Aquitaine, France | 6:00 PM",
+        "hero.location": "St. George Church, Mansoura | 6:00 PM",
         "intro.tap": "Tap to open",
         "intro.loading": "Loading…",
         "intro.envelopeAlt": "Ivory doors tied with a blue silk bow",
@@ -21878,7 +21878,7 @@ Our Wedding
 special day with you.
 `,
         "welcome.p2": "",
-        "welcome.rsvpBy": "Please RSVP by 28 August 2026.",
+        "welcome.rsvpBy": "",
         "welcome.time": "6:00 PM",
         "countdown.kicker": "",
         "countdown.title": "Countdown",
@@ -21898,10 +21898,10 @@ special day with you.
         "schedule.title": "Schedule",
         "schedule.ceremony.time": "6:00 PM",
         "schedule.ceremony.title": "Church Ceremony",
-        "schedule.ceremony.desc": "The wedding ceremony at the church",
+        "schedule.ceremony.desc": "St. George Church (Mar Girgis), Mansoura",
         "schedule.reception.time": "7:30 PM",
         "schedule.reception.title": "Reception",
-        "schedule.reception.desc": "Celebration in the hall begins",
+        "schedule.reception.desc": "Celebration at Sira Hall, Talkha",
         "schedule.end.time": "12:00 AM",
         "schedule.end.title": "Farewell",
         "schedule.end.desc": "End of the celebration",
@@ -22016,9 +22016,9 @@ VILLAGES & LANDMARKS`,
         "conf.yes.title": "Thank you for confirming",
         "conf.yes.p1": "We're so happy you'll be joining us.",
         "conf.yes.p2": "",
-        "conf.yes.p3": "We look forward to seeing you on January 21st at Château de la Couronne, Nouvelle-Aquitaine.",
+        "conf.yes.p3": "We look forward to seeing you on January 21st at St. George Church, Mansoura.",
         "conf.addCal": "Add to Calendar",
-        "conf.cancelNote": "If you can no longer attend, please let us know before 28 August.",
+        "conf.cancelNote": "If you can no longer attend, please let us know.",
         "footer.madeBy": "Made with love by"
     },
     c8 = {
@@ -22027,7 +22027,7 @@ VILLAGES & LANDMARKS`,
         "ui.muted": "Activar sonido",
         "ui.unmuted": "Silenciar",
         "hero.subtitle": "Nos casamos",
-        "hero.location": "Château de la Couronne, Nouvelle-Aquitaine, Francia | 18:00",
+        "hero.location": "Iglesia de San Jorge, Mansoura | 18:00",
         "intro.tap": "Toca para abrir",
         "intro.loading": "Cargando…",
         "intro.envelopeAlt": "Puertas de marfil atadas con un lazo de seda azul",
@@ -22040,7 +22040,7 @@ nuestra boda
 este día tan especial contigo.
 `,
         "welcome.p2": "",
-        "welcome.rsvpBy": "Por favor, confirma tu asistencia antes del 28 de agosto de 2026.",
+        "welcome.rsvpBy": "",
         "welcome.time": "18:00",
         "countdown.kicker": "",
         "countdown.title": "Cuenta atrás",
@@ -22060,10 +22060,10 @@ este día tan especial contigo.
         "schedule.title": "Programa",
         "schedule.ceremony.time": "18:00",
         "schedule.ceremony.title": "Ceremonia en la iglesia",
-        "schedule.ceremony.desc": "La ceremonia religiosa en la iglesia",
+        "schedule.ceremony.desc": "Iglesia de San Jorge (Mar Girgis), Mansoura",
         "schedule.reception.time": "19:30",
         "schedule.reception.title": "Recepción",
-        "schedule.reception.desc": "Comienza la celebración en el salón",
+        "schedule.reception.desc": "Celebración en Sira Hall, Talkha",
         "schedule.end.time": "00:00",
         "schedule.end.title": "Despedida",
         "schedule.end.desc": "Fin de la celebración",
@@ -22178,9 +22178,9 @@ PUEBLOS Y LUGARES DE INTERÉS`,
         "conf.yes.title": "Gracias por confirmar",
         "conf.yes.p1": "Nos hace muchísima ilusión que vayas a acompañarnos.",
         "conf.yes.p2": "",
-        "conf.yes.p3": "Te esperamos el 21 de enero en el Château de la Couronne, Nouvelle-Aquitaine.",
+        "conf.yes.p3": "Te esperamos el 21 de enero en la Iglesia de San Jorge, Mansoura.",
         "conf.addCal": "Añadir al calendario",
-        "conf.cancelNote": "Si al final no puedes asistir, avísanos antes del 28 de agosto.",
+        "conf.cancelNote": "Si al final no puedes asistir, avísanos.",
         "footer.madeBy": "Hecho con amor por"
     },
     nw = {
@@ -31885,7 +31885,7 @@ const mF = 1,
     $F = {
         "When should I RSVP by?": {
             q: "¿Cuándo debo confirmar mi asistencia?",
-            a: "Por favor, confirma antes del 28 de agosto de 2026."
+            a: "Cuando puedas, a través del formulario de confirmación."
         },
         "When should I arrive?": {
             q: "¿A qué hora debo llegar?",
@@ -32966,7 +32966,7 @@ function W9({
             o = new Date(Date.UTC(2027, 0, 21, 22, 0)),
             a = m => `${m.getUTCFullYear()}${s(m.getUTCMonth()+1)}${s(m.getUTCDate())}T${s(m.getUTCHours())}${s(m.getUTCMinutes())}00Z`,
             l = "Samy & Sofia's Wedding",
-            c = "Château de la Couronne, 16380 Marthon, France",
+            c = "St. George Church (Mar Girgis), Port Saeed, Mansoura, Egypt",
             u = /iPad|iPhone|iPod/.test(navigator.userAgent);
         if (!u) {
             const m = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(l)}&dates=${a(i)}/${a(o)}&location=${encodeURIComponent(c)}&details=${encodeURIComponent("Samy & Sofia's Wedding Celebration")}`;
@@ -33254,12 +33254,6 @@ function _V() {
                     children: e("rsvp.title")
                 }), p.jsx("div", {
                     className: "gold-rule w-24 mx-auto mt-4 mb-3"
-                }), p.jsxs("p", {
-                    className: "font-serif italic text-[hsl(var(--plum))]/90",
-                    children: [e("rsvp.deadline.before"), p.jsx("span", {
-                        className: "text-[hsl(var(--plum))]/90",
-                        children: e("rsvp.deadline.date")
-                    }), e("rsvp.deadline.after")]
                 })]
             })
         }), p.jsx("div", {
@@ -34225,11 +34219,11 @@ Charente, France
                     name2: "Sofia",
                     date: "2027-01-21",
                     subtitle: c.hero_subtitle,
-                    venue: c.banquet_location
+                    venue: "St. George Church, Mansoura\nSira Hall, Talkha"
                 }), p.jsx(PhotoSlider, {}), p.jsx(B8, {
                     date: "2027-01-21",
-                    location: c.banquet_location,
-                    address: c.banquet_address,
+                    location: "Mansoura & Talkha, Egypt",
+                    address: "",
                     mapsUrl: "https://maps.app.goo.gl/KYk89F9hWCJSij8d8",
                     startTime: "18:00",
                     endTime: "00:00"
