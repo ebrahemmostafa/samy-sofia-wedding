@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/((?!assets/|js/|css/|supabase/|rsvp\\.html|favicon\\.ico).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/rsvp.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

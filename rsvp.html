@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" style="color-scheme: light only">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>RSVP Responses · Samy &amp; Sofia</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="css/index-CdlWTunV.css">
+  <style>
+    :root {
+      --ink: hsl(var(--plum));
+      --gold: hsl(var(--antique-gold));
+      --paper: hsl(var(--ivory));
+      --line: hsl(var(--antique-gold) / .35);
+      --muted: hsl(340 10% 45%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, hsl(var(--blush) / .45), transparent 60%),
+        var(--paper);
+      font-family: "EB Garamond", "Cormorant Garamond", Georgia, serif;
+      font-size: 17px;
+    }
+    .display { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; letter-spacing: .02em; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .rule { height: 1px; width: 9rem; margin: 14px auto; background: linear-gradient(90deg, transparent, hsl(var(--antique-gold) / .7), transparent); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 40px 18px 64px; }
+    header { text-align: center; }
+    header .eyebrow { text-transform: uppercase; letter-spacing: .3em; font-size: 12px; color: var(--gold); }
+    header h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 6px 0 0; }
+
+    /* Lock screen */
+    .lock { max-width: 360px; margin: 9vh auto 0; text-align: center; }
+    .lock p { color: var(--muted); margin: 0 0 22px; }
+    .code {
+      width: 100%; font: inherit; font-size: 28px; letter-spacing: .5em; text-align: center;
+      padding: 14px 10px 14px calc(10px + .5em); border: 1px solid var(--line); border-radius: 14px;
+      background: #fff; color: var(--ink); outline: none;
+    }
+    .code:focus { border-color: var(--gold); box-shadow: 0 0 0 3px hsl(var(--antique-gold) / .18); }
+    .btn {
+      font: inherit; font-size: 15px; letter-spacing: .08em; cursor: pointer;
+      border: 1px solid var(--gold); color: var(--ink); background: transparent;
+      padding: 10px 20px; border-radius: 999px; transition: background .2s, color .2s;
+    }
+    .btn:hover { background: hsl(var(--antique-gold) / .12); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); width: 100%; margin-top: 14px; padding: 13px; }
+    .btn.primary:hover { background: hsl(340 22% 36%); }
+    .btn:disabled { opacity: .6; cursor: wait; }
+    .error { color: #a3313f; min-height: 1.4em; margin-top: 12px; font-size: 15px; }
+
+    /* Dashboard */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 22px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px; text-align: center; }
+    .stat b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2.4rem; line-height: 1; }
+    .stat span { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .stat.yes b { color: hsl(150 25% 36%); }
+    .stat.no b { color: hsl(355 35% 48%); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+    .tabs button { font: inherit; font-size: 14px; border: 0; background: none; color: var(--ink); padding: 8px 14px; cursor: pointer; }
+    .tabs button.on { background: var(--ink); color: var(--paper); }
+    .search { flex: 1; min-width: 180px; font: inherit; font-size: 15px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); outline: none; }
+    .search:focus { border-color: var(--gold); }
+    .list { display: grid; gap: 12px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+    .card .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .card .name { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; }
+    .pill { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+    .pill.yes { background: hsl(150 30% 92%); color: hsl(150 30% 28%); }
+    .pill.no { background: hsl(355 50% 94%); color: hsl(355 40% 40%); }
+    .meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .field { margin-top: 10px; font-size: 15px; }
+    .field i { display: block; font-style: normal; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 2px; }
+    .field q { quotes: "“" "”"; font-style: italic; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 10px; border: 1px dashed var(--line); border-radius: 16px; }
+    .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 26px; }
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .toolbar .btn { flex: 1; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Samy &amp; Sofia · 21 January 2027</div>
+      <h1 class="display">RSVP Responses</h1>
+      <div class="rule"></div>
+    </header>
+
+    <form class="lock" id="lock" autocomplete="off">
+      <p>Enter the passcode to see who is coming.</p>
+      <input class="code" id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="Passcode" autofocus>
+      <button class="btn primary" id="open" type="submit">Open</button>
+      <div class="error" id="lockErr" role="alert"></div>
+    </form>
+
+    <main id="board" hidden>
+      <section class="stats" aria-label="Summary">
+        <div class="stat"><b id="sTotal">0</b><span>Responses</span></div>
+        <div class="stat yes"><b id="sYes">0</b><span>Attending</span></div>
+        <div class="stat no"><b id="sNo">0</b><span>Can't come</span></div>
+        <div class="stat"><b id="sGuests">0</b><span>Guests</span></div>
+      </section>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button type="button" class="on" data-f="all">All</button>
+          <button type="button" data-f="yes">Attending</button>
+          <button type="button" data-f="no">Can't come</button>
+        </div>
+        <input class="search" id="q" type="search" placeholder="Search names, emails, messages…" aria-label="Search">
+        <button class="btn" id="refresh" type="button">Refresh</button>
+        <button class="btn" id="csv" type="button">Download CSV</button>
+        <button class="btn" id="logout" type="button">Lock</button>
+      </div>
+
+      <div class="error" id="boardErr" role="alert"></div>
+      <div class="list" id="list"></div>
+      <div class="foot" id="updated"></div>
+    </main>
+  </div>
+
+  <script src="js/rsvp-config.js"></script>
+  <script>
+  (function () {
+    var cfg = window.RSVP_SUPABASE || {};
+    var KEY = "rsvp-passcode";
+    var rows = [], filter = "all";
+    var $ = function (id) { return document.getElementById(id); };
+
+    function api(passcode) {
+      if (!cfg.url || !cfg.anonKey) return Promise.reject(new Error("Supabase is not connected yet (js/rsvp-config.js)."));
+      return fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/get_rsvps", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey },
+        body: JSON.stringify({ p_passcode: passcode })
+      }).then(function (res) {
+        return res.json().catch(function () { return null; }).then(function (body) {
+          if (!res.ok) throw new Error((body && body.message) || "Could not load responses.");
+          if (!body || !body.ok) throw new Error((body && body.error) || "Could not load responses.");
+          return body.rows || [];
+        });
+      });
+    }
+
+    function fmtDate(iso) {
+      try {
+        return new Date(iso).toLocaleString("en-GB", { timeZone: "Africa/Cairo", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      } catch (e) { return iso; }
+    }
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function field(label, value, quote) {
+      var f = el("div", "field");
+      f.appendChild(el("i", null, label));
+      f.appendChild(quote ? el("q", null, value) : document.createTextNode(value));
+      return f;
+    }
+
+    function render() {
+      var yes = rows.filter(function (r) { return r.attendance === "yes"; });
+      $("sTotal").textContent = rows.length;
+      $("sYes").textContent = yes.length;
+      $("sNo").textContent = rows.length - yes.length;
+      $("sGuests").textContent = yes.reduce(function (a, r) { return a + (r.guest_count || 1); }, 0);
+
+      var q = $("q").value.trim().toLowerCase();
+      var shown = rows.filter(function (r) {
+        if (filter !== "all" && r.attendance !== filter) return false;
+        if (!q) return true;
+        return [r.full_name, r.email, r.dietary_requirements, r.message].some(function (v) {
+          return v && String(v).toLowerCase().indexOf(q) !== -1;
+        });
+      });
+
+      var list = $("list");
+      list.textContent = "";
+      if (!shown.length) {
+        list.appendChild(el("div", "empty", rows.length ? "No responses match." : "No responses yet. They will appear here as guests reply."));
+        return;
+      }
+      shown.forEach(function (r) {
+        var c = el("article", "card");
+        var top = el("div", "top");
+        top.appendChild(el("div", "name", r.full_name));
+        top.appendChild(el("span", "pill " + (r.attendance === "yes" ? "yes" : "no"), r.attendance === "yes" ? "Attending" : "Can't come"));
+        c.appendChild(top);
+        var meta = fmtDate(r.created_at) + (r.email ? " · " + r.email : "");
+        c.appendChild(el("div", "meta", meta));
+        if (r.dietary_requirements) c.appendChild(field("Dietary", r.dietary_requirements));
+        if (r.message) c.appendChild(field("Message", r.message, true));
+        list.appendChild(c);
+      });
+    }
+
+    function load(passcode, fromLock) {
+      var btn = fromLock ? $("open") : $("refresh");
+      btn.disabled = true;
+      (fromLock ? $("lockErr") : $("boardErr")).textContent = "";
+      return api(passcode).then(function (data) {
+        rows = data;
+        sessionStorage.setItem(KEY, passcode);
+        $("lock").hidden = true;
+        $("board").hidden = false;
+        $("updated").textContent = "Updated " + fmtDate(new Date().toISOString()) + " (Cairo time)";
+        render();
+      }).catch(function (err) {
+        if (fromLock) {
+          sessionStorage.removeItem(KEY);
+          $("lockErr").textContent = err.message;
+          $("code").select();
+        } else {
+          $("boardErr").textContent = err.message;
+        }
+      }).then(function () { btn.disabled = false; });
+    }
+
+    // Spreadsheet-safe CSV: cells that start with = + - @ are prefixed so Excel
+    // treats them as text, not formulas.
+    function csvCell(v) {
+      var s = v == null ? "" : String(v);
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+
+    $("lock").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var code = $("code").value.trim();
+      if (!code) { $("lockErr").textContent = "Enter the passcode."; return; }
+      load(code, true);
+    });
+    $("refresh").addEventListener("click", function () { load(sessionStorage.getItem(KEY) || "", false); });
+    $("logout").addEventListener("click", function () {
+      sessionStorage.removeItem(KEY); rows = [];
+      $("board").hidden = true; $("lock").hidden = false;
+      $("code").value = ""; $("code").focus();
+    });
+    $("q").addEventListener("input", render);
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+      b.addEventListener("click", function () {
+        filter = b.getAttribute("data-f");
+        Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (x) { x.classList.toggle("on", x === b); });
+        render();
+      });
+    });
+    $("csv").addEventListener("click", function () {
+      var head = ["Submitted (Cairo)", "Name", "Email", "Attending", "Guests", "Dietary", "Message"];
+      var lines = [head.map(csvCell).join(",")].concat(rows.map(function (r) {
+        return [fmtDate(r.created_at), r.full_name, r.email, r.attendance === "yes" ? "Yes" : "No", r.guest_count, r.dietary_requirements, r.message].map(csvCell).join(",");
+      }));
+      var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "samy-sofia-rsvps.csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+
+    var saved = sessionStorage.getItem(KEY);
+    if (saved) { $("code").value = saved; load(saved, true); }
+  })();
+  </script>
+</body>
+</html>
