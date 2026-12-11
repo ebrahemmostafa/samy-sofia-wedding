@@ -22984,15 +22984,12 @@ function B8({
                         className: "font-body text-base md:text-lg text-[hsl(var(--plum))]/90 mb-2 whitespace-pre-wrap",
                         children: u
                     }), p.jsx("ol", {
-                        style: {position: "relative", margin: "2rem auto 0.5rem", maxWidth: "20rem", textAlign: "left", listStyle: "none", padding: 0},
+                        style: {position: "relative", margin: "2rem auto 0.5rem", maxWidth: "22rem", textAlign: "center", listStyle: "none", padding: 0},
                         children: ["ceremony", "reception", "end"].map((k, ix, arr) => p.jsxs("li", {
-                            style: {position: "relative", display: "flex", gap: "1.1rem", paddingBottom: ix < arr.length - 1 ? "1.9rem" : 0},
-                            children: [ix < arr.length - 1 && p.jsx("span", {
+                            style: {position: "relative", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center"},
+                            children: [p.jsx("span", {
                                 "aria-hidden": "true",
-                                style: {position: "absolute", left: "7px", top: "1.35rem", bottom: 0, width: "1px", background: "hsl(var(--antique-gold) / 0.55)"}
-                            }), p.jsx("span", {
-                                "aria-hidden": "true",
-                                style: {position: "relative", marginTop: "0.4rem", width: "15px", height: "15px", flexShrink: 0, borderRadius: "9999px", border: "1px solid hsl(var(--antique-gold))", background: "hsl(var(--ivory))", boxShadow: "inset 0 0 0 3px hsl(var(--ivory)), inset 0 0 0 8px hsl(var(--antique-gold) / 0.6)"}
+                                style: {position: "relative", marginBottom: "0.6rem", width: "15px", height: "15px", flexShrink: 0, borderRadius: "9999px", border: "1px solid hsl(var(--antique-gold))", background: "hsl(var(--ivory))", boxShadow: "inset 0 0 0 3px hsl(var(--ivory)), inset 0 0 0 8px hsl(var(--antique-gold) / 0.6)"}
                             }), p.jsxs("div", {
                                 children: [p.jsx("p", {
                                     className: "font-serif italic text-[hsl(var(--antique-gold))] text-lg md:text-xl",
@@ -23018,6 +23015,9 @@ function B8({
                                         }), o("details.openMaps")]
                                     })
                                 })]
+                            }), ix < arr.length - 1 && p.jsx("span", {
+                                "aria-hidden": "true",
+                                style: {display: "block", width: "1px", height: "2.2rem", margin: "1.1rem auto 1rem", background: "linear-gradient(hsl(var(--antique-gold) / 0.15), hsl(var(--antique-gold) / 0.7), hsl(var(--antique-gold) / 0.15))"}
                             })]
                         }, k))
                     })]
@@ -33276,6 +33276,7 @@ function _V() {
                 },
                 onSubmit: b,
                 className: "space-y-6",
+                style: {textAlign: "center"},
                 children: [p.jsxs("div", {
                     "aria-hidden": "true",
                     style: {
@@ -33305,6 +33306,7 @@ function _V() {
                         value: r,
                         onValueChange: _ => s(_),
                         className: "flex gap-6 mt-3",
+                        style: {justifyContent: "center", flexWrap: "wrap"},
                         children: [p.jsxs("div", {
                             className: "flex items-center space-x-2",
                             children: [p.jsx(gp, {
@@ -33336,6 +33338,7 @@ function _V() {
                         children: e("rsvp.fullName")
                     }), p.jsx(Bi, {
                         id: "name",
+                        style: {textAlign: "center"},
                         required: !0,
                         value: i,
                         onChange: _ => o(_.target.value),
@@ -33350,6 +33353,7 @@ function _V() {
                         children: "A message for the couple"
                     }), p.jsx(EC, {
                         id: "message",
+                        style: {textAlign: "center"},
                         value: d,
                         onChange: _ => h(_.target.value),
                         className: "mt-2 royal-input px-3 py-2 min-h-[120px] resize-none",
@@ -33465,6 +33469,16 @@ function IV({
                 children: i
             }), p.jsx("div", {
                 className: "gold-rule w-24 mx-auto mt-6"
+            }), p.jsxs("p", {
+                className: "font-serif italic text-[hsl(var(--plum))]",
+                style: {marginTop: "1.1rem", fontSize: "0.95rem", opacity: .85, letterSpacing: ".02em"},
+                children: ["Made with love by ", p.jsx("a", {
+                    href: "https://www.instagram.com/ajwaa.eg_26/",
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    style: {color: "hsl(var(--antique-gold))", textDecoration: "underline", textUnderlineOffset: "3px", fontWeight: 600},
+                    children: "Ajwaa"
+                })]
             })]
         })]
     })
@@ -34229,7 +34243,7 @@ Charente, France
                     endTime: "00:00"
                 }), p.jsx(uL, {
                     targetDate: "2027-01-21"
-                }), p.jsx(xL, {}), p.jsx(DF, {}), p.jsx(m9, {}), p.jsx(_V, {}), p.jsx(IV, {
+                }), p.jsx(xL, {}), p.jsx(DF, {}), p.jsx(_V, {}), p.jsx(IV, {
                     name1: "Samy",
                     name2: "Sofia",
                     date: "2027-01-21"
