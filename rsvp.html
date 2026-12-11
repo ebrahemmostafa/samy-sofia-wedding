@@ -138,7 +138,7 @@
       if (!cfg.url || !cfg.anonKey) return Promise.reject(new Error("Supabase is not connected yet (js/rsvp-config.js)."));
       return fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/get_rsvps", {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey },
+        headers: { "Content-Type": "application/json", apikey: cfg.anonKey },
         body: JSON.stringify({ p_passcode: passcode })
       }).then(function (res) {
         return res.json().catch(function () { return null; }).then(function (body) {

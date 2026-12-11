@@ -84,6 +84,7 @@ create table if not exists private.rsvp_settings (
   id            int primary key default 1 check (id = 1),
   passcode_hash text not null
 );
+alter table private.rsvp_settings enable row level security;
 
 -- Called by rsvp.html. Returns {"ok": true, "rows": [...]} when the passcode is right,
 -- otherwise {"ok": false, "error": "..."}. It returns instead of raising an error so

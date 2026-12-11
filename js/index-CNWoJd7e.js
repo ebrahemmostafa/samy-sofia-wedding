@@ -22378,11 +22378,86 @@ function ScratchSpot({
     })
 }
 
+function celebrateConfetti(ox, oy) {
+    if (typeof document === "undefined") return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+        W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2),
+        cv = document.createElement("canvas");
+    cv.setAttribute("aria-hidden", "true");
+    cv.width = W * dpr; cv.height = H * dpr;
+    Object.assign(cv.style, {position: "fixed", inset: "0", width: W + "px", height: H + "px", pointerEvents: "none", zIndex: "9999"});
+    document.body.appendChild(cv);
+    const c = cv.getContext("2d");
+    c.scale(dpr, dpr);
+    const colors = ["#C9A45C", "#E3C98F", "#B8935A", "#EBC7C0", "#F3DCD6", "#9DB4D3", "#BFD0E6", "#8A5A6E", "#FFFDF8"],
+        shapes = ["rect", "rect", "circle", "heart", "petal"],
+        parts = [], rnd = (a, b) => a + Math.random() * (b - a);
+    const spawn = (x, y, ang, spread, speed, count) => {
+        for (let i = 0; i < count; i++) {
+            const a = ang + rnd(-spread, spread), v = speed * rnd(.55, 1.1);
+            parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: rnd(6, 11), rot: rnd(0, 6.28), vr: rnd(-.25, .25),
+                wob: rnd(0, 6.28), vw: rnd(.05, .14), col: colors[Math.random() * colors.length | 0], sh: shapes[Math.random() * shapes.length | 0], life: 1});
+        }
+    };
+    if (reduce) {
+        for (let i = 0; i < 60; i++) parts.push({x: rnd(0, W), y: rnd(-H * .4, 0), vx: rnd(-.5, .5), vy: rnd(1, 2), s: rnd(6, 10), rot: rnd(0, 6.28), vr: rnd(-.05, .05), wob: 0, vw: .03, col: colors[i % colors.length], sh: "petal", life: 1});
+    } else {
+        const cx = ox ?? W / 2, cy = oy ?? H * .45;
+        spawn(cx, cy, -Math.PI / 2, Math.PI * .55, 15, 90);
+        spawn(-10, H * .85, -Math.PI / 3, .35, 22, 70);
+        spawn(W + 10, H * .85, -Math.PI * 2 / 3, .35, 22, 70);
+        setTimeout(() => { for (let i = 0; i < 70; i++) parts.push({x: rnd(0, W), y: rnd(-60, -10), vx: rnd(-1, 1), vy: rnd(1.5, 3), s: rnd(6, 10), rot: rnd(0, 6.28), vr: rnd(-.15, .15), wob: rnd(0, 6.28), vw: rnd(.05, .12), col: colors[Math.random() * colors.length | 0], sh: shapes[Math.random() * shapes.length | 0], life: 1}); }, 450);
+    }
+    const heart = (sz) => {
+        c.beginPath();
+        c.moveTo(0, sz * .3);
+        c.bezierCurveTo(0, 0, -sz * .5, 0, -sz * .5, sz * .3);
+        c.bezierCurveTo(-sz * .5, sz * .6, 0, sz * .8, 0, sz);
+        c.bezierCurveTo(0, sz * .8, sz * .5, sz * .6, sz * .5, sz * .3);
+        c.bezierCurveTo(sz * .5, 0, 0, 0, 0, sz * .3);
+        c.fill();
+    };
+    const start = performance.now(), dur = reduce ? 3500 : 5200;
+    const frame = (now) => {
+        const el = now - start;
+        c.clearRect(0, 0, W, H);
+        for (const q of parts) {
+            q.vy += .32; q.vx *= .985; q.vy *= .985;
+            if (q.vy > 4.2) q.vy = 4.2;
+            q.wob += q.vw; q.x += q.vx + Math.sin(q.wob) * 1.2; q.y += q.vy; q.rot += q.vr;
+            if (el > dur - 1200) q.life = Math.max(0, (dur - el) / 1200);
+            if (q.y > H + 40) continue;
+            c.save();
+            c.globalAlpha = q.life;
+            c.translate(q.x, q.y);
+            c.rotate(q.rot);
+            c.fillStyle = q.col;
+            const flip = Math.abs(Math.cos(q.wob * 1.6)) * .8 + .2;
+            if (q.sh === "rect") c.fillRect(-q.s / 2, -q.s * .3 * flip, q.s, q.s * .6 * flip);
+            else if (q.sh === "circle") { c.beginPath(); c.arc(0, 0, q.s * .38, 0, 6.283); c.fill(); }
+            else if (q.sh === "heart") { c.scale(1, flip); c.translate(0, -q.s / 2); heart(q.s); }
+            else { c.scale(1, flip); c.beginPath(); c.ellipse(0, 0, q.s * .55, q.s * .3, 0, 0, 6.283); c.fill(); }
+            c.restore();
+        }
+        if (el < dur) requestAnimationFrame(frame);
+        else cv.remove();
+    };
+    requestAnimationFrame(frame);
+}
+
 function ScratchDate({
     lang: e
 }) {
-    const [t, n] = g.useState(0), r = t >= 3, s = e === "es" ? ["21", "Ene", "2027"] : ["21", "Jan", "2027"];
+    const [t, n] = g.useState(0), r = t >= 3, s = e === "es" ? ["21", "Ene", "2027"] : ["21", "Jan", "2027"], box = g.useRef(null), fired = g.useRef(!1);
+    g.useEffect(() => {
+        if (r && !fired.current) {
+            fired.current = !0;
+            const b = box.current ? box.current.getBoundingClientRect() : null;
+            setTimeout(() => celebrateConfetti(b ? b.left + b.width / 2 : null, b ? b.top + b.height / 2 : null), 350)
+        }
+    }, [r]);
     return p.jsxs("div", {
+        ref: box,
         style: {
             display: "flex",
             flexDirection: "column",
@@ -32827,7 +32902,7 @@ function B9() {
                 if (!cfg.url || !cfg.anonKey) return { data: null, error: new Error("RSVP is not connected yet.") };
                 const res = await fetch(cfg.url.replace(/\/$/, "") + "/rest/v1/rpc/submit_rsvp", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json", apikey: cfg.anonKey, Authorization: "Bearer " + cfg.anonKey },
+                    headers: { "Content-Type": "application/json", apikey: cfg.anonKey },
                     body: JSON.stringify({
                         p_full_name: t.full_name,
                         p_email: t.email || null,
@@ -33273,34 +33348,6 @@ function _V() {
                         className: "mt-2 royal-input px-3 py-2",
                         placeholder: e("rsvp.fullNamePh"),
                         maxLength: 100
-                    })]
-                }), p.jsxs("div", {
-                    children: [p.jsx(wn, {
-                        htmlFor: "email",
-                        className: "text-[hsl(var(--plum))] font-display tracking-wide text-base",
-                        children: "Email"
-                    }), p.jsx(Bi, {
-                        id: "email",
-                        type: "email",
-                        value: a,
-                        onChange: _ => l(_.target.value),
-                        className: "mt-2 royal-input px-3 py-2",
-                        placeholder: "you@example.com",
-                        maxLength: 255,
-                        autoComplete: "email"
-                    })]
-                }), r === "yes" && p.jsxs("div", {
-                    children: [p.jsx(wn, {
-                        htmlFor: "allergies",
-                        className: "text-[hsl(var(--plum))] font-display tracking-wide text-base",
-                        children: "Allergies or dietary requirements"
-                    }), p.jsx(Bi, {
-                        id: "allergies",
-                        value: c,
-                        onChange: _ => u(_.target.value),
-                        className: "mt-2 royal-input px-3 py-2",
-                        placeholder: "e.g. vegetarian, gluten-free, nut allergy",
-                        maxLength: 300
                     })]
                 }), p.jsxs("div", {
                     children: [p.jsx(wn, {
@@ -34188,7 +34235,7 @@ Charente, France
                     endTime: "00:00"
                 }), p.jsx(uL, {
                     targetDate: "2027-01-21"
-                }), p.jsx(xL, {}), p.jsx(DF, {}), p.jsx(OL, {}), p.jsx(d3, {}), p.jsx(m9, {}), p.jsx(h9, {}), p.jsx(_V, {}), p.jsx(IV, {
+                }), p.jsx(xL, {}), p.jsx(DF, {}), p.jsx(m9, {}), p.jsx(_V, {}), p.jsx(IV, {
                     name1: "Samy",
                     name2: "Sofia",
                     date: "2027-01-21"
