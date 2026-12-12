@@ -22489,13 +22489,13 @@ function ScratchDate({
 }
 
 function PhotoSlider() {
-    const imgs = ["/assets/photos/photo-1.jpg", "/assets/photos/photo-2.jpg", "/assets/photos/photo-3.jpg"],
+    const imgs = ["/assets/photos/photo-1.jpg", "/assets/photos/photo-4.jpg", "/assets/photos/photo-2.jpg", "/assets/photos/photo-5.jpg", "/assets/photos/photo-3.jpg"],
         row = imgs.concat(imgs, imgs, imgs);
     return p.jsxs("section", {
         "aria-label": "Photos",
         style: {position: "relative", overflow: "hidden", background: "hsl(var(--ivory))", padding: "2.5rem 0"},
         children: [p.jsx("style", {
-            children: "@keyframes ps-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ps-track{display:flex;gap:14px;width:max-content;animation:ps-marquee 28s linear infinite}.ps-img{height:clamp(240px,42vh,380px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:1px solid hsl(var(--antique-gold) / .55);box-shadow:0 8px 26px rgba(80,60,40,.18)}@media (prefers-reduced-motion:reduce){.ps-track{animation-duration:80s}}"
+            children: "@keyframes ps-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ps-track{display:flex;gap:14px;width:max-content;animation:ps-marquee 46s linear infinite}.ps-img{height:clamp(240px,42vh,380px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:1px solid hsl(var(--antique-gold) / .55);box-shadow:0 8px 26px rgba(80,60,40,.18)}@media (prefers-reduced-motion:reduce){.ps-track{animation-duration:80s}}"
         }), p.jsx("div", {
             className: "gold-rule w-24 mx-auto",
             style: {marginBottom: "2rem"}
