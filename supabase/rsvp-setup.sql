@@ -18,8 +18,11 @@ create table if not exists public.rsvps (
   attendance           text not null check (attendance in ('yes', 'no')),
   guest_count          int  not null default 1 check (guest_count between 0 and 20),
   dietary_requirements text check (dietary_requirements is null or char_length(dietary_requirements) <= 500),
-  message              text check (message is null or char_length(message) <= 2000)
+  message              text check (message is null or char_length(message) <= 2000),
+  song_request         text check (song_request is null or char_length(song_request) <= 300)
 );
+alter table public.rsvps add column if not exists song_request text
+  check (song_request is null or char_length(song_request) <= 300);
 
 alter table public.rsvps enable row level security;
 revoke all on table public.rsvps from anon, authenticated;
@@ -33,6 +36,7 @@ alter table public.rsvp_passcode_attempts enable row level security;
 revoke all on table public.rsvp_passcode_attempts from anon, authenticated;
 
 -- Called by the invitation's RSVP form.
+drop function if exists public.submit_rsvp(text, text, text, text, text, int, text);
 create or replace function public.submit_rsvp(
   p_full_name   text,
   p_email       text default null,
@@ -40,7 +44,8 @@ create or replace function public.submit_rsvp(
   p_dietary     text default null,
   p_message     text default null,
   p_guest_count int  default 1,
-  p_website     text default ''   -- hidden honeypot field; bots fill it, people don't
+  p_website     text default '',  -- hidden honeypot field; bots fill it, people don't
+  p_song        text default null
 )
 returns uuid
 language plpgsql
@@ -57,14 +62,15 @@ begin
     raise exception 'Please enter your name.';
   end if;
 
-  insert into public.rsvps (full_name, email, attendance, guest_count, dietary_requirements, message)
+  insert into public.rsvps (full_name, email, attendance, guest_count, dietary_requirements, message, song_request)
   values (
     left(btrim(p_full_name), 120),
     nullif(left(btrim(coalesce(p_email, '')), 200), ''),
     case when p_attendance = 'no' then 'no' else 'yes' end,
     least(greatest(coalesce(p_guest_count, 1), 0), 20),
     nullif(left(btrim(coalesce(p_dietary, '')), 500), ''),
-    nullif(left(btrim(coalesce(p_message, '')), 2000), '')
+    nullif(left(btrim(coalesce(p_message, '')), 2000), ''),
+    nullif(left(btrim(coalesce(p_song, '')), 300), '')
   )
   returning id into v_id;
 
@@ -117,8 +123,8 @@ begin
 end;
 $$;
 
-revoke all on function public.submit_rsvp(text, text, text, text, text, int, text) from public;
-grant execute on function public.submit_rsvp(text, text, text, text, text, int, text) to anon, authenticated;
+revoke all on function public.submit_rsvp(text, text, text, text, text, int, text, text) from public;
+grant execute on function public.submit_rsvp(text, text, text, text, text, int, text, text) to anon, authenticated;
 
 revoke all on function public.get_rsvps(text) from public;
 grant execute on function public.get_rsvps(text) to anon, authenticated;

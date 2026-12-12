@@ -22489,7 +22489,7 @@ function ScratchDate({
 }
 
 function PhotoSlider() {
-    const imgs = ["/assets/photos/photo-1.jpg", "/assets/photos/photo-4.jpg", "/assets/photos/photo-2.jpg", "/assets/photos/photo-5.jpg", "/assets/photos/photo-3.jpg"],
+    const imgs = ["/assets/photos/couple-1.jpg", "/assets/photos/couple-4.jpg", "/assets/photos/couple-2.jpg", "/assets/photos/couple-5.jpg", "/assets/photos/couple-3.jpg"],
         row = imgs.concat(imgs, imgs, imgs);
     return p.jsxs("section", {
         "aria-label": "Photos",
@@ -32909,6 +32909,7 @@ function B9() {
                         p_attendance: t.attendance,
                         p_dietary: t.dietary_requirements || null,
                         p_message: t.message || null,
+                        p_song: t.song || null,
                         p_guest_count: t.guest_count ?? 1,
                         p_website: t.website || ""
                     })
@@ -33171,7 +33172,7 @@ const H9 = "09e9e907-5108-47c2-84b4-74ad63201a21",
 function _V() {
     const {
         t: e
-    } = ht(), [t, n] = g.useState(!1), [r, s] = g.useState("yes"), [i, o] = g.useState(""), [a, l] = g.useState(""), [c, u] = g.useState(""), [d, h] = g.useState(""), [f, w] = g.useState(0), [m, x] = g.useState("");
+    } = ht(), [t, n] = g.useState(!1), [r, s] = g.useState("yes"), [i, o] = g.useState(""), [a, l] = g.useState(""), [c, u] = g.useState(""), [d, h] = g.useState(""), [f, w] = g.useState(0), [m, x] = g.useState(""), [song, setSong] = g.useState("");
     g.useEffect(() => {
         const _ = setInterval(() => w(S => (S + 1) % xV.length), 1e3);
         return () => clearInterval(_)
@@ -33208,6 +33209,7 @@ function _V() {
                     companions: [],
                     dietary_requirements: c.trim() || void 0,
                     message: d.trim() || void 0,
+                    song: song.trim() || void 0,
                     website: m
                 }), n(!0)
             } catch (E) {
@@ -33345,6 +33347,20 @@ function _V() {
                         className: "mt-2 royal-input px-3 py-2",
                         placeholder: e("rsvp.fullNamePh"),
                         maxLength: 100
+                    })]
+                }), p.jsxs("div", {
+                    children: [p.jsx(wn, {
+                        htmlFor: "song",
+                        className: "text-[hsl(var(--plum))] font-display tracking-wide text-base",
+                        children: "Suggest a song for the party"
+                    }), p.jsx(Bi, {
+                        id: "song",
+                        style: {textAlign: "center"},
+                        value: song,
+                        onChange: _ => setSong(_.target.value),
+                        className: "mt-2 royal-input px-3 py-2",
+                        placeholder: "Song name & artist (optional)",
+                        maxLength: 200
                     })]
                 }), p.jsxs("div", {
                     children: [p.jsx(wn, {

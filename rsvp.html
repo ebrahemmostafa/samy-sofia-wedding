@@ -114,7 +114,7 @@
           <button type="button" data-f="yes">Attending</button>
           <button type="button" data-f="no">Can't come</button>
         </div>
-        <input class="search" id="q" type="search" placeholder="Search names, emails, messages…" aria-label="Search">
+        <input class="search" id="q" type="search" placeholder="Search names, songs, messages…" aria-label="Search">
         <button class="btn" id="refresh" type="button">Refresh</button>
         <button class="btn" id="csv" type="button">Download CSV</button>
         <button class="btn" id="logout" type="button">Lock</button>
@@ -180,7 +180,7 @@
       var shown = rows.filter(function (r) {
         if (filter !== "all" && r.attendance !== filter) return false;
         if (!q) return true;
-        return [r.full_name, r.email, r.dietary_requirements, r.message].some(function (v) {
+        return [r.full_name, r.email, r.dietary_requirements, r.message, r.song_request].some(function (v) {
           return v && String(v).toLowerCase().indexOf(q) !== -1;
         });
       });
@@ -200,6 +200,7 @@
         var meta = fmtDate(r.created_at) + (r.email ? " · " + r.email : "");
         c.appendChild(el("div", "meta", meta));
         if (r.dietary_requirements) c.appendChild(field("Dietary", r.dietary_requirements));
+        if (r.song_request) c.appendChild(field("Song request", r.song_request));
         if (r.message) c.appendChild(field("Message", r.message, true));
         list.appendChild(c);
       });
@@ -256,9 +257,9 @@
       });
     });
     $("csv").addEventListener("click", function () {
-      var head = ["Submitted (Cairo)", "Name", "Email", "Attending", "Guests", "Dietary", "Message"];
+      var head = ["Submitted (Cairo)", "Name", "Email", "Attending", "Guests", "Dietary", "Song request", "Message"];
       var lines = [head.map(csvCell).join(",")].concat(rows.map(function (r) {
-        return [fmtDate(r.created_at), r.full_name, r.email, r.attendance === "yes" ? "Yes" : "No", r.guest_count, r.dietary_requirements, r.message].map(csvCell).join(",");
+        return [fmtDate(r.created_at), r.full_name, r.email, r.attendance === "yes" ? "Yes" : "No", r.guest_count, r.dietary_requirements, r.song_request, r.message].map(csvCell).join(",");
       }));
       var blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
       var a = document.createElement("a");
