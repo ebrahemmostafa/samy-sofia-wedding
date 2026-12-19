@@ -21908,9 +21908,9 @@ special day with you.
         "dress.title": "Dress Code",
         "dress.subtitle": "Formal Black-Tie",
         "dress.formal.title": "",
-        "dress.formal.desc": "In the spirit of a candlelit evening at the château, we invite you to dress in your most refined black-tie attire. Gentlemen in tuxedos or dark formal suits; ladies in floor-length gowns or elegant cocktail dresses.",
+        "dress.formal.desc": "We invite you to dress in your most refined black-tie attire. Gentlemen in tuxedos or dark formal suits; ladies in floor-length gowns or elegant cocktail dresses.",
         "dress.note.title": "",
-        "dress.note.desc": "Embrace soft romantic tones — champagne, blush, dusty blue, sage, plum and midnight — and step lightly on grass and gravel with heels that can dance until dawn. Please reserve ivory and off-white for the bride.",
+        "dress.note.desc": "Embrace soft romantic tones — champagne, blush, dusty blue, sage, plum and midnight. Please reserve ivory and off-white for the bride.",
         "hotels.title": "Where to Stay",
         "hotels.subtitle": "Nearby options for our guests",
         "hotels.view": "View hotel",
@@ -21996,10 +21996,10 @@ VILLAGES & LANDMARKS`,
         "rsvp.transport": "",
         "rsvp.accommodation": "",
         "rsvp.accommodationPh": "",
-        "rsvp.song": "",
-        "rsvp.songPh": "",
-        "rsvp.message": "",
-        "rsvp.messagePh": "",
+        "rsvp.song": "Suggest a song for the party",
+        "rsvp.songPh": "Song name & artist (optional)",
+        "rsvp.message": "A message for the couple",
+        "rsvp.messagePh": "Share a wish, a memory, or a note…",
         "rsvp.send": "Send RSVP",
         "rsvp.sending": "Sending...",
         "rsvp.err.nameTitle": "Name required",
@@ -22183,9 +22183,81 @@ PUEBLOS Y LUGARES DE INTERÉS`,
         "conf.cancelNote": "Si al final no puedes asistir, avísanos.",
         "footer.madeBy": "Hecho con amor por"
     },
+    arD = {
+        "lang.english": "English",
+        "ui.muted": "تشغيل الصوت",
+        "ui.unmuted": "كتم الصوت",
+        "hero.subtitle": "سنتزوج",
+        "hero.location": "كنيسة مار جرجس، المنصورة | 6:00 مساءً",
+        "intro.tap": "اضغط للفتح",
+        "intro.loading": "جارٍ التحميل…",
+        "intro.envelopeAlt": "أبواب عاجية مربوطة بشريطة حرير زرقاء",
+        "welcome.title1": "انضموا إلينا\nللاحتفال بزفافنا\n",
+        "welcome.p1": "يسعدنا أن نحتفل بهذا\nاليوم المميز معكم.\n",
+        "welcome.time": "6:00 مساءً",
+        "welcome.rsvpBy": "",
+        "countdown.title": "العد التنازلي",
+        "countdown.subtitle": "حتى 21 يناير 2027",
+        "countdown.days": "يوم",
+        "countdown.hours": "ساعة",
+        "countdown.minutes": "دقيقة",
+        "countdown.seconds": "ثانية",
+        "details.title": "الموعد والمكان",
+        "details.invited": "ننتظركم في",
+        "details.time": "6:00 مساءً",
+        "details.timeRange": "من {{start}} حتى {{end}}",
+        "details.openMaps": "افتح في خرائط جوجل",
+        "details.addCalendar": "أضف إلى التقويم",
+        "schedule.title": "البرنامج",
+        "schedule.ceremony.time": "6:00 مساءً",
+        "schedule.ceremony.title": "صلاة الإكليل",
+        "schedule.ceremony.desc": "كنيسة مار جرجس، المنصورة",
+        "schedule.reception.time": "7:30 مساءً",
+        "schedule.reception.title": "حفل الاستقبال",
+        "schedule.reception.desc": "الاحتفال في قاعة سيرا، طلخا",
+        "schedule.end.time": "12:00 منتصف الليل",
+        "schedule.end.title": "الختام",
+        "schedule.end.desc": "نهاية الاحتفال",
+        "dress.title": "الزي المطلوب",
+        "dress.subtitle": "رسمي أنيق",
+        "dress.formal.desc": "ندعوكم لارتداء أرقى ملابسكم الرسمية: بدلة رسمية داكنة أو توكسيدو للسادة، وفستان طويل أو فستان سهرة أنيق للسيدات.",
+        "dress.note.desc": "نحب الألوان الهادئة الرومانسية: الشامبين، والوردي الفاتح، والأزرق الهادئ، والأخضر الزيتوني، والبنفسجي، والكحلي. ونرجو ترك اللونين الأبيض والعاجي للعروس.",
+        "faq.title": "أسئلة شائعة",
+        "rsvp.title": "تأكيد الحضور",
+        "rsvp.attend": "هل ستحضر؟ *",
+        "rsvp.yes": "نعم، سأكون معكم",
+        "rsvp.no": "للأسف، لن أتمكن من الحضور",
+        "rsvp.fullName": "الاسم بالكامل *",
+        "rsvp.fullNamePh": "اكتب اسمك بالكامل",
+        "rsvp.song": "اقترح أغنية للحفلة",
+        "rsvp.songPh": "اسم الأغنية والمطرب (اختياري)",
+        "rsvp.message": "رسالة للعروسين",
+        "rsvp.messagePh": "اكتب أمنية أو ذكرى أو كلمة حلوة…",
+        "rsvp.so.yes": "نعم",
+        "rsvp.so.no": "لا",
+        "rsvp.send": "أرسل التأكيد",
+        "rsvp.sending": "جارٍ الإرسال...",
+        "rsvp.err.nameTitle": "الاسم مطلوب",
+        "rsvp.err.nameDesc": "من فضلك اكتب اسمك بالكامل.",
+        "rsvp.err.compNamesTitle": "الأسماء مطلوبة",
+        "rsvp.err.compNamesDesc": "من فضلك اكتب أسماء كل الضيوف.",
+        "rsvp.err.errTitle": "خطأ",
+        "rsvp.err.errDesc": "تعذر إرسال ردك. حاول مرة أخرى.",
+        "conf.no.title": "شكرًا لإخبارنا",
+        "conf.no.body": "يؤسفنا أنك لن تتمكن من الحضور. ستكون في قلوبنا في هذا اليوم المميز.",
+        "conf.signature": "— سامي وصوفيا",
+        "conf.yes.title": "شكرًا لتأكيد حضورك",
+        "conf.yes.p1": "سعداء جدًا بأنك ستكون معنا.",
+        "conf.yes.p2": "",
+        "conf.yes.p3": "نتطلع لرؤيتك يوم 21 يناير في كنيسة مار جرجس بالمنصورة.",
+        "conf.addCal": "أضف إلى التقويم",
+        "conf.cancelNote": "إذا لم تعد تستطيع الحضور، من فضلك أخبرنا.",
+        "footer.madeBy": "صُنع بكل حب بواسطة"
+    },
     nw = {
         en: l8,
-        es: c8
+        es: c8,
+        ar: arD
     },
     $E = g.createContext(null);
 
@@ -22194,11 +22266,12 @@ function u8({
 }) {
     const [t, n] = g.useState(() => {
         if (typeof window > "u") return "en";
-        const s = window.localStorage.getItem("lang");
-        return "en";
+        let s = null;
+        try { s = new URLSearchParams(window.location.search).get("lang") || window.localStorage.getItem("lang"); } catch (_) {}
+        return s === "ar" ? "ar" : "en";
     });
     g.useEffect(() => {
-        document.documentElement.lang = t, document.documentElement.dir = "ltr", window.localStorage.setItem("lang", t)
+        document.documentElement.lang = t, document.documentElement.dir = t === "ar" ? "rtl" : "ltr", window.localStorage.setItem("lang", t); try { const u = new URL(window.location.href); if (u.searchParams.has("lang") && u.searchParams.get("lang") !== t) { u.searchParams.delete("lang"); window.history.replaceState(null, "", u.toString()); } } catch (_) {}
     }, [t]);
     const r = (s, i) => {
         let o = nw[t][s] ?? nw.en[s] ?? s;
@@ -22211,7 +22284,7 @@ function u8({
             lang: t,
             setLang: n,
             t: r,
-            dir: "ltr"
+            dir: t === "ar" ? "rtl" : "ltr"
         },
         children: e
     })
@@ -22246,7 +22319,7 @@ const d8 = 1,
 
 function x8(e, t) {
     const [n, r, s] = e.split("-").map(Number), i = new Date(Date.UTC(n, r - 1, s));
-    return new Intl.DateTimeFormat(t === "es" ? "es-ES" : "en-GB", {
+    return new Intl.DateTimeFormat(t === "ar" ? "ar-EG-u-nu-latn" : "en-GB", {
         day: "numeric",
         month: "long",
         year: "numeric",
@@ -22448,7 +22521,7 @@ function celebrateConfetti(ox, oy) {
 function ScratchDate({
     lang: e
 }) {
-    const [t, n] = g.useState(0), r = t >= 3, s = e === "es" ? ["21", "Ene", "2027"] : ["21", "Jan", "2027"], box = g.useRef(null), fired = g.useRef(!1);
+    const [t, n] = g.useState(0), r = t >= 3, s = e === "ar" ? ["21", "يناير", "2027"] : ["21", "Jan", "2027"], box = g.useRef(null), fired = g.useRef(!1);
     g.useEffect(() => {
         if (r && !fired.current) {
             fired.current = !0;
@@ -22470,7 +22543,7 @@ function ScratchDate({
                 marginBottom: "0.7rem",
                 opacity: .85
             },
-            children: r ? e === "es" ? "\u00a1Reserva la fecha!" : "Save the date!" : e === "es" ? "Rasca para descubrir la fecha" : "Scratch to reveal the date"
+            children: r ? e === "ar" ? "احفظوا الموعد!" : "Save the date!" : e === "ar" ? "امسح لتكشف الموعد" : "Scratch to reveal the date"
         }), p.jsx("div", {
             style: {
                 display: "flex",
@@ -22483,7 +22556,7 @@ function ScratchDate({
             }, a))
         }), p.jsx("span", {
             className: "sr-only",
-            children: e === "es" ? "21 de enero de 2027" : "21 January 2027"
+            children: e === "ar" ? "21 يناير 2027" : "21 January 2027"
         })]
     })
 }
@@ -22493,6 +22566,7 @@ function PhotoSlider() {
         row = imgs.concat(imgs, imgs, imgs);
     return p.jsxs("section", {
         "aria-label": "Photos",
+        dir: "ltr",
         style: {position: "relative", overflow: "hidden", background: "hsl(var(--ivory))", padding: "2.5rem 0"},
         children: [p.jsx("style", {
             children: "@keyframes ps-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}.ps-track{display:flex;gap:14px;width:max-content;animation:ps-marquee 46s linear infinite}.ps-img{height:clamp(240px,42vh,380px);aspect-ratio:2/3;object-fit:cover;border-radius:14px;border:1px solid hsl(var(--antique-gold) / .55);box-shadow:0 8px 26px rgba(80,60,40,.18)}@media (prefers-reduced-motion:reduce){.ps-track{animation-duration:80s}}"
@@ -22612,10 +22686,10 @@ function _8({
                 className: "relative mb-8 md:mb-10 max-w-[min(560px,88vw)] text-center",
                 children: [p.jsx("p", {
                     className: "font-serif italic text-[1.05rem] md:text-xl leading-snug text-[hsl(var(--plum))] drop-shadow-[0_1px_10px_rgba(255,255,255,0.85)]",
-                    children: o === "es" ? "\u201cAs\u00ed que no son ya m\u00e1s dos, sino una sola carne; por tanto, lo que Dios junt\u00f3, no lo separe el hombre.\u201d" : "\u201cSo then, they are no longer two but one flesh. Therefore what God has joined together, let not man separate.\u201d"
+                    children: o === "ar" ? "«إذًا ليسا بعد اثنين بل جسد واحد. فالذي جمعه الله لا يفرقه إنسان»" : "\u201cSo then, they are no longer two but one flesh. Therefore what God has joined together, let not man separate.\u201d"
                 }), p.jsx("p", {
                     className: "mt-3 font-serif text-[0.7rem] md:text-xs tracking-[0.35em] uppercase text-[hsl(var(--gold))]",
-                    children: o === "es" ? "Mateo 19:6" : "Matthew 19:6"
+                    children: o === "ar" ? "متى 19: 6" : "Matthew 19:6"
                 }), p.jsx("div", {
                     className: "gold-rule w-24 mx-auto mt-5"
                 })]
@@ -22683,7 +22757,7 @@ function _8({
                             delay: .7
                         },
                         className: "font-serif text-[0.7rem] md:text-xs tracking-[0.42em] uppercase text-[hsl(var(--gold))] mb-5",
-                        children: o === "es" ? "La boda de" : "The Wedding of"
+                        children: o === "ar" ? "حفل زفاف" : "The Wedding of"
                     }), p.jsxs(z.h1, {
                         initial: {
                             opacity: 0,
@@ -33352,28 +33426,28 @@ function _V() {
                     children: [p.jsx(wn, {
                         htmlFor: "song",
                         className: "text-[hsl(var(--plum))] font-display tracking-wide text-base",
-                        children: "Suggest a song for the party"
+                        children: e("rsvp.song")
                     }), p.jsx(Bi, {
                         id: "song",
                         style: {textAlign: "center"},
                         value: song,
                         onChange: _ => setSong(_.target.value),
                         className: "mt-2 royal-input px-3 py-2",
-                        placeholder: "Song name & artist (optional)",
+                        placeholder: e("rsvp.songPh"),
                         maxLength: 200
                     })]
                 }), p.jsxs("div", {
                     children: [p.jsx(wn, {
                         htmlFor: "message",
                         className: "text-[hsl(var(--plum))] font-display tracking-wide text-base",
-                        children: "A message for the couple"
+                        children: e("rsvp.message")
                     }), p.jsx(EC, {
                         id: "message",
                         style: {textAlign: "center"},
                         value: d,
                         onChange: _ => h(_.target.value),
                         className: "mt-2 royal-input px-3 py-2 min-h-[120px] resize-none",
-                        placeholder: "Share a wish, a memory, or a note…",
+                        placeholder: e("rsvp.messagePh"),
                         maxLength: 1e3
                     })]
                 }), p.jsx(Wn, {
@@ -33413,7 +33487,7 @@ const SV = 1,
 
 function OV(e, t) {
     const [n, r, s] = e.split("-").map(Number), i = new Date(Date.UTC(n, r - 1, s));
-    return new Intl.DateTimeFormat(t === "es" ? "es-ES" : "en-US", {
+    return new Intl.DateTimeFormat(t === "ar" ? "ar-EG-u-nu-latn" : "en-US", {
         month: "long",
         day: "numeric",
         year: "numeric",
@@ -33488,7 +33562,7 @@ function IV({
             }), p.jsxs("p", {
                 className: "font-serif italic text-[hsl(var(--plum))]",
                 style: {marginTop: "1.1rem", fontSize: "0.95rem", opacity: .85, letterSpacing: ".02em"},
-                children: ["Made with love by ", p.jsx("a", {
+                children: [r("footer.madeBy") + " ", p.jsx("a", {
                     href: "https://www.instagram.com/ajwaa.eg_26/",
                     target: "_blank",
                     rel: "noopener noreferrer",
@@ -34130,7 +34204,7 @@ const OB = 1,
         })
     };
 
-function ez() { return null;
+function ez() {
     const {
         lang: e,
         setLang: t
@@ -34139,14 +34213,14 @@ function ez() { return null;
         className: `px-2.5 py-1 text-[11px] tracking-[0.2em] uppercase font-body transition-colors ${e===r?"text-[hsl(var(--ivory))] bg-[hsl(var(--plum))]":"text-[hsl(var(--plum))] hover:bg-[hsl(var(--candlelight))]/30"}`,
         "aria-pressed": e === r,
         "aria-label": `Switch to ${s}`,
-        children: r === "es" ? "ES" : "EN"
+        children: r === "ar" ? "عربي" : "EN"
     }, r);
     return p.jsxs("div", {
         dir: "ltr",
         className: "fixed top-4 right-4 z-[60] flex items-center rounded-sm border border-[hsl(var(--antique-gold))]/50 bg-[hsl(var(--ivory))]/85 backdrop-blur-md shadow-soft overflow-hidden",
         children: [n("en", "English"), p.jsx("span", {
             className: "w-px h-4 bg-[hsl(var(--antique-gold))]/40"
-        }), n("es", "Spanish")]
+        }), n("ar", "Arabic")]
     })
 }
 
@@ -34187,7 +34261,8 @@ const nz = "4eb245b4-1929-45cc-b854-c19be74b61fc",
         const {
             data: e
         } = tz(), {
-            t
+            t,
+            lang: L
         } = ht(), [n, r] = g.useState(!0), [s, i] = g.useState(!1), o = g.useRef(null);
         g.useEffect(() => {
             const u = new Audio(dz.url);
@@ -34249,10 +34324,10 @@ Charente, France
                     name2: "Sofia",
                     date: "2027-01-21",
                     subtitle: c.hero_subtitle,
-                    venue: "St. George Church, Mansoura\nSira Hall, Talkha"
+                    venue: L === "ar" ? "كنيسة مار جرجس، المنصورة\nقاعة سيرا، طلخا" : "St. George Church, Mansoura\nSira Hall, Talkha"
                 }), p.jsx(PhotoSlider, {}), p.jsx(B8, {
                     date: "2027-01-21",
-                    location: "Mansoura & Talkha, Egypt",
+                    location: L === "ar" ? "المنصورة وطلخا، مصر" : "Mansoura & Talkha, Egypt",
                     address: "",
                     mapsUrl: "https://maps.app.goo.gl/KYk89F9hWCJSij8d8",
                     startTime: "18:00",
